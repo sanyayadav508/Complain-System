@@ -1,0 +1,856 @@
+/* Admin console styling. Uses the same tokens as index.css so both halves
+   of the product feel like one application. */
+
+.admin-shell {
+  display: flex;
+  min-height: 100vh;
+  background: var(--cream);
+}
+
+/* Admin and officer consoles use a header-first shell: the section links that
+   used to live in the left sidebar now sit in a sticky top header, matching the
+   public site header. The resident portal keeps the original sidebar shell. */
+.console-shell {
+  display: flex;
+  flex-direction: column;
+}
+
+.console-header {
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+  position: sticky;
+  top: 0;
+  z-index: 500;
+}
+
+.console-header-inner {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0.75rem 1.4rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem 1.4rem;
+  flex-wrap: wrap;
+}
+
+.console-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  font-size: 0.85rem;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.console-brand small {
+  display: block;
+  font-size: 0.53rem;
+  letter-spacing: 0.16em;
+  color: var(--muted);
+  font-weight: 600;
+  margin-top: 2px;
+}
+
+.console-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem 0.95rem;
+  flex-wrap: nowrap;
+  order: 3;
+  flex: 1 1 100%;
+  min-width: 0;
+  overflow-x: auto;
+  padding-bottom: 0.15rem;
+  scrollbar-width: none;
+  font-size: 0.86rem;
+}
+
+.console-nav::-webkit-scrollbar {
+  display: none;
+}
+
+.console-nav a {
+  color: #3d4a44;
+  font-weight: 500;
+  padding: 0.25rem 0;
+  border-bottom: 2px solid transparent;
+  white-space: nowrap;
+}
+
+.console-nav a:hover {
+  color: var(--brand);
+}
+
+.console-nav a.active {
+  color: var(--brand);
+  border-bottom-color: var(--brand);
+  font-weight: 700;
+}
+
+.console-actions {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  flex-wrap: wrap;
+}
+
+.console-public {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.console-public:hover {
+  color: var(--brand);
+}
+
+.console-user {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+  line-height: 1.25;
+}
+
+.console-user b {
+  font-size: 0.82rem;
+}
+
+.console-user small {
+  display: block;
+  color: var(--muted);
+  font-size: 0.68rem;
+  font-weight: 500;
+}
+
+.console-page-head {
+  max-width: 1240px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 1.15rem 1.4rem 0;
+}
+
+.console-page-head h1 {
+  font-size: 1.05rem;
+  letter-spacing: -0.01em;
+}
+
+.console-page-head small {
+  display: block;
+  font-size: 0.74rem;
+  color: var(--muted);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+.admin-sidebar {
+  width: 256px;
+  flex-shrink: 0;
+  background: var(--brand-deep);
+  color: var(--cream);
+  padding: 1.2rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+}
+
+.admin-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  font-size: 0.85rem;
+  color: var(--cream);
+}
+
+.admin-brand small {
+  display: block;
+  font-size: 0.55rem;
+  letter-spacing: 0.16em;
+  color: rgba(246, 243, 234, 0.55);
+  font-weight: 600;
+  margin-top: 2px;
+}
+
+.admin-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  overflow-y: auto;
+}
+
+.admin-nav a {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.55rem 0.7rem;
+  border-radius: 10px;
+  color: rgba(246, 243, 234, 0.78);
+  font-size: 0.88rem;
+  font-weight: 500;
+}
+
+.admin-nav a:hover {
+  background: rgba(246, 243, 234, 0.08);
+  color: #fff;
+}
+
+.admin-nav a.active {
+  background: rgba(246, 243, 234, 0.14);
+  color: #fff;
+  font-weight: 700;
+}
+
+.admin-nav-icon {
+  width: 18px;
+  text-align: center;
+  opacity: 0.9;
+}
+
+.admin-sidebar-footer {
+  margin-top: auto;
+  font-size: 0.72rem;
+  color: rgba(246, 243, 234, 0.5);
+  border-top: 1px solid rgba(246, 243, 234, 0.12);
+  padding-top: 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.admin-sidebar-footer a {
+  color: rgba(246, 243, 234, 0.85);
+}
+
+.admin-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.admin-topbar {
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+  padding: 0.85rem 1.4rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  position: sticky;
+  top: 0;
+  z-index: 40;
+}
+
+.admin-topbar h1 {
+  font-size: 1.05rem;
+  letter-spacing: -0.01em;
+}
+
+.admin-topbar small {
+  display: block;
+  font-size: 0.72rem;
+  color: var(--muted);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+.admin-user {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-size: 0.85rem;
+}
+
+.admin-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--brand);
+  color: var(--cream);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.admin-content {
+  padding: 1.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
+}
+
+.admin-card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 1.2rem;
+  box-shadow: 0 6px 18px rgba(20, 35, 29, 0.04);
+  min-width: 0;
+}
+
+.admin-card > h2 {
+  font-size: 1.02rem;
+  margin-bottom: 0.9rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+}
+
+.admin-card > h2 small {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--muted);
+  letter-spacing: 0.04em;
+}
+
+.admin-grid-2 {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 1.1rem;
+  align-items: start;
+}
+
+.admin-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 0.9rem;
+}
+
+.admin-stats .stats-card {
+  width: 100%;
+}
+
+.metric {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  background: #fbfaf6;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 0.85rem 1rem;
+}
+
+.metric span {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.metric b {
+  font-size: 1.55rem;
+  letter-spacing: -0.02em;
+}
+
+.admin-toolbar {
+  display: flex;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-bottom: 0.9rem;
+}
+
+.admin-toolbar input,
+.admin-toolbar select {
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fbfaf6;
+  font-size: 0.86rem;
+  color: var(--ink);
+  font-family: inherit;
+}
+
+.admin-toolbar input {
+  min-width: 220px;
+  flex: 1;
+}
+
+.admin-table-wrap {
+  overflow-x: auto;
+}
+
+.admin-card table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 0.4rem;
+}
+
+.admin-actions {
+  display: flex;
+  gap: 0.35rem;
+  flex-wrap: wrap;
+}
+
+.small-button {
+  padding: 0.35rem 0.72rem;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: #fff;
+  cursor: pointer;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: #3d4a44;
+  white-space: nowrap;
+}
+
+.small-button:hover {
+  border-color: var(--brand);
+  color: var(--brand);
+}
+
+.small-button.danger:hover {
+  border-color: #b91c1c;
+  color: #b91c1c;
+}
+
+.small-button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.admin-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+  gap: 0.75rem;
+  align-items: end;
+}
+
+.admin-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.admin-field input,
+.admin-field select,
+.admin-field textarea {
+  padding: 0.58rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font-size: 0.88rem;
+  font-family: inherit;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--ink);
+  background: #fbfaf6;
+}
+
+.admin-field textarea {
+  min-height: 84px;
+  resize: vertical;
+}
+
+.admin-panel {
+  border-top: 1px dashed var(--line);
+  margin-top: 0.75rem;
+  padding-top: 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.admin-panel h3 {
+  font-size: 0.92rem;
+}
+
+.admin-empty {
+  color: var(--muted);
+  font-size: 0.88rem;
+  padding: 0.6rem 0;
+}
+
+.admin-note {
+  font-size: 0.76rem;
+  color: var(--muted);
+}
+
+.admin-inline-actions {
+  display: flex;
+  gap: 0.35rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.admin-form-wide {
+  grid-column: 1 / -1;
+}
+
+.verification-review {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 0.9rem;
+  margin-bottom: 1rem;
+  padding: 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fbfaf6;
+}
+
+.verification-review p {
+  font-size: 0.84rem;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.verification-review code {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.admin-card .button.danger {
+  background: #b91c1c;
+  border-color: #b91c1c;
+  color: #fff;
+}
+
+.admin-card .button.danger:hover:not(:disabled) {
+  background: #991b1b;
+}
+
+.verification-table {
+  min-width: 760px;
+}
+
+.verification-table th {
+  white-space: nowrap;
+}
+
+.admin-toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: #3d4a44;
+}
+
+.admin-toggle input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--brand);
+}
+
+/* The console links always sit on their own row below the brand and account
+   actions, so the header stays compact and predictable at every width. */
+
+/* Between the phone/tablet layout and the single-row desktop header the links
+   keep their own row, but grouped in the centre rather than spread apart. */
+@media (min-width: 961px) {
+  .console-nav {
+    justify-content: center;
+    gap: 0.4rem 1.05rem;
+  }
+}
+
+/* On wide screens brand, section links and account actions sit on one row and
+   the links are grouped in the centre with even, compact gaps instead of being
+   spread edge to edge (admin, officer and resident consoles share this).
+   The account name and resident icons are dropped there to keep the row roomy
+   for all ten admin sections; the avatar still identifies the signed-in user
+   and the language switcher stays available. */
+@media (min-width: 1280px) {
+  .console-header-inner {
+    flex-wrap: nowrap;
+    column-gap: 1.2rem;
+  }
+
+  .console-nav {
+    order: 0;
+    flex: 1 1 auto;
+    justify-content: center;
+    gap: 0.35rem 0.8rem;
+    font-size: 0.8rem;
+    padding-bottom: 0;
+  }
+
+  .console-actions {
+    flex-wrap: nowrap;
+    gap: 0.5rem;
+  }
+
+  .console-user > span:last-child {
+    display: none;
+  }
+
+  .user-nav-icon {
+    display: none;
+  }
+}
+
+@media (max-width: 960px) {
+  .admin-shell {
+    flex-direction: column;
+  }
+
+  .console-header-inner {
+    padding: 0.65rem 1rem;
+    gap: 0.55rem 1rem;
+  }
+
+  .console-actions {
+    gap: 0.55rem;
+  }
+
+  .console-page-head {
+    padding: 0.9rem 1rem 0;
+  }
+
+  .admin-sidebar {
+    width: auto;
+    height: auto;
+    position: static;
+    flex-direction: row;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 0.7rem 0.9rem;
+  }
+
+  .admin-nav {
+    flex-direction: row;
+    gap: 0.3rem;
+    overflow-x: auto;
+    padding-bottom: 0.2rem;
+  }
+
+  .admin-nav a {
+    white-space: nowrap;
+    font-size: 0.82rem;
+  }
+
+  .admin-sidebar-footer {
+    display: none;
+  }
+
+  .admin-grid-2 {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-content {
+    padding: 1rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .admin-brand span span {
+    display: none;
+  }
+
+  .admin-topbar {
+    padding: 0.7rem 0.9rem;
+  }
+
+  .console-header-inner {
+    gap: 0.35rem 0.5rem;
+  }
+
+  .console-actions {
+    gap: 0.35rem;
+  }
+
+  .console-actions .small-button {
+    padding: 0.35rem 0.55rem;
+    font-size: 0.72rem;
+  }
+
+  .console-user {
+    gap: 0.3rem;
+  }
+
+  .console-public,
+  .console-user small,
+  .console-user > span:last-child {
+    display: none;
+  }
+
+  .console-nav {
+    font-size: 0.8rem;
+    gap: 0.85rem;
+  }
+
+  /* Twelve month labels do not fit on a phone, so every other one is hidden
+     and the remaining labels are allowed to show in full instead of being
+     clipped to an ellipsis. */
+  .trend-labels {
+    font-size: 0.58rem;
+    gap: 0;
+  }
+
+  .trend-labels span {
+    overflow: visible;
+    text-overflow: clip;
+  }
+
+  .trend-labels span:nth-child(even) {
+    display: none;
+  }
+}
+
+/* ---------- analytics trend + officer load ---------- */
+.trend-chart {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.trend-chart svg {
+  width: 100%;
+  height: 170px;
+  overflow: visible;
+}
+
+.trend-axis {
+  stroke: #e4dfd2;
+  stroke-width: 0.4;
+}
+
+.trend-labels {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.25rem;
+  font-size: 0.62rem;
+  color: var(--muted);
+  letter-spacing: 0.02em;
+}
+
+.trend-labels span {
+  flex: 1;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.trend-legend {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  font-size: 0.72rem;
+  color: #3d4a44;
+}
+
+.trend-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-weight: 600;
+}
+
+.trend-legend i {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  display: inline-block;
+}
+
+.trend-legend small {
+  color: var(--muted);
+  margin-left: auto;
+}
+
+.load-bar {
+  display: inline-block;
+  width: 84px;
+  height: 8px;
+  border-radius: 999px;
+  background: #eee9dc;
+  overflow: hidden;
+  vertical-align: middle;
+}
+
+.load-bar span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: #16a34a;
+}
+
+/* ---------- report type switch ---------- */
+.report-type {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  padding: 4px;
+  border-radius: 999px;
+  background: #f0ece0;
+  margin-bottom: 1rem;
+}
+
+.report-type button {
+  border: none;
+  background: transparent;
+  color: #3d4a44;
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 0.4rem 0.95rem;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.report-type button.report-type-active {
+  background: #214b3e;
+  color: #f6f3ea;
+}
+
+/* ---------- email template editor ---------- */
+.template-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.template-card {
+  border: 1px solid #e4dfd2;
+  border-radius: 10px;
+  padding: 0.7rem 0.9rem;
+  background: #fbfaf6;
+}
+
+.template-card summary {
+  display: flex;
+  align-items: baseline;
+  gap: 0.7rem;
+  cursor: pointer;
+  font-size: 0.88rem;
+}
+
+.template-card summary span {
+  color: var(--muted);
+  font-size: 0.78rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.template-card[open] summary {
+  margin-bottom: 0.7rem;
+}
+
+.template-card textarea {
+  font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
+  font-size: 0.8rem;
+}
